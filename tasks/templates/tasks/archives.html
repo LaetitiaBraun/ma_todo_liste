@@ -1,0 +1,39 @@
+{% extends 'tasks/base.html' %}
+{% block title %}Mes archives – Ma ToDo Liste{% endblock %}
+{% block content %}
+<!-- Les archives conservent leurs données et leur statut d'origine. -->
+<section class="hero hero-archives">
+    <div>
+        <p class="eyebrow">MON ESPACE PERSONNEL</p>
+        <h1>Mes archives</h1>
+        <p>Retrouvez les tâches mises de côté et restaurez-les à tout moment.</p>
+    </div>
+    <a class="btn btn-secondary" href="{% url 'home' %}">Retour à mes tâches</a>
+</section>
+<section class="panel" aria-labelledby="archives-title">
+    <div class="section-heading">
+        <h2 id="archives-title">Tâches archivées</h2><span class="section-note">{{ tasks|length }} tâche(s)</span>
+    </div>
+    <div class="task-list">
+        {% for task in tasks %}
+        <article class="task archived-task">
+            <div class="task-info">
+                {% include 'tasks/task_details.html' %}
+                <div class="task-actions">
+                    <form method="POST" action="{% url 'restore_task' task.id %}">
+                        {% csrf_token %}
+                        <button class="btn btn-restore" type="submit">Restaurer</button>
+                    </form>
+                </div>
+            </div>
+        </article>
+        {% empty %}
+        <div class="empty-state">
+            <h3>Vos archives sont vides</h3>
+            <p>Vous n'avez aucune tâche archivée.</p><a class="btn btn-secondary" href="{% url 'home' %}">Retour à mes
+                tâches</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

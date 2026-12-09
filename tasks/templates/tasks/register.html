@@ -1,0 +1,25 @@
+{% extends 'tasks/base.html' %}
+{% block title %}Inscription – Ma ToDo Liste{% endblock %}
+{% block content %}
+<div class="auth-layout">
+    <section class="auth-intro">
+        <span class="auth-decoration" aria-hidden="true">✓</span>
+        <p class="eyebrow">COMMENÇONS ENSEMBLE</p>
+        <h1>Votre organisation commence ici.</h1>
+        <p>Créez un compte, notez vos idées et avancez à votre rythme.</p>
+        <p class="auth-quote">Du premier pas au dernier objectif.</p>
+    </section>
+    <section class="panel auth-panel" aria-labelledby="register-title">
+        <p class="eyebrow">MON COMPTE</p>
+        <h2 id="register-title">Créer un compte</h2>
+        <p class="intro">Inscrivez-vous pour gérer vos tâches personnelles.</p>
+        <!-- Le formulaire Django conserve ses règles de validation du mot de passe. -->
+        <form method="POST" class="task-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-primary btn-block" type="submit">S'inscrire</button>
+        </form>
+        <p class="auth-link">Déjà un compte ? <a href="{% url 'login' %}">Se connecter</a></p>
+    </section>
+</div>
+{% endblock %}

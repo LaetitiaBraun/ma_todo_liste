@@ -1,0 +1,23 @@
+<!-- Fragment partagé entre l'accueil et les archives : évite le HTML répété. -->
+<div class="task-title-row">
+    <h3>{{ task.title }}</h3>
+    <span class="priority priority-{{ task.priority }}">Priorité : {{ task.get_priority_display }}</span>
+</div>
+{% if task.description %}
+<p class="task-description">{{ task.description }}</p>
+{% endif %}
+<div class="task-meta">
+    {% if task.due_date %}
+    <span>Date limite : {{ task.due_date|date:"d/m/Y" }}</span>
+    {% else %}
+    <span>Aucune date limite</span>
+    {% endif %}
+    {% if task.duration != None %}
+    <span>Durée : {{ task.duration }} minutes</span>
+    {% endif %}
+    {% if task.completed %}
+    <span class="status-done">✓ Statut : Terminée</span>
+    {% else %}
+    <span class="status-pending">Statut : À faire</span>
+    {% endif %}
+</div>

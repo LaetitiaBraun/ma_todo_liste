@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ma ToDo Liste{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
+</head>
+
+<body>
+    <!-- En-tête commun à toutes les pages : navigation selon la connexion. -->
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="{% url 'home' %}">
+                <span class="brand-mark" aria-hidden="true">✓</span>
+                <span>Ma ToDo Liste<small>Un jour, une tâche à la fois.</small></span>
+            </a>
+            <nav class="site-nav" aria-label="Navigation principale">
+                {% if request.user.is_authenticated %}
+                {% if request.resolver_match.url_name == 'home' %}
+                <a class="nav-link active" aria-current="page" href="{% url 'home' %}">Mes tâches</a>
+                {% else %}
+                <a class="nav-link" href="{% url 'home' %}">Mes tâches</a>
+                {% endif %}
+                {% if request.resolver_match.url_name == 'archives' %}
+                <a class="nav-link active" aria-current="page" href="{% url 'archives' %}">Archives</a>
+                {% else %}
+                <a class="nav-link" href="{% url 'archives' %}">Archives</a>
+                {% endif %}
+                <!-- La déconnexion reste une requête POST protégée par CSRF. -->
+                <form method="POST" action="{% url 'logout' %}" class="logout-form">
+                    {% csrf_token %}
+                    <button class="btn btn-logout" type="submit">Se déconnecter</button>
+                </form>
+                {% else %}
+                <a class="nav-link" href="{% url 'login' %}">Connexion</a>
+                <a class="btn btn-primary" href="{% url 'register' %}">Créer un compte</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <!-- Chaque page enfant remplit ce bloc, sans répéter la structure HTML. -->
+    <main id="contenu" class="site-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Pied de page partagé : les liens correspondent aux routes existantes. -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-about">
+                <a class="brand footer-brand" href="{% url 'home' %}">
+                    <span class="brand-mark" aria-hidden="true">✓</span>
+                    <span>Ma ToDo Liste</span>
+                </a>
+                <p>Organiser ses idées, avancer à son rythme et célébrer chaque petite victoire.</p>
+            </div>
+            <div>
+                <h2>Navigation</h2>
+                <nav class="footer-links" aria-label="Navigation de pied de page">
+                    {% if request.user.is_authenticated %}
+                    <a href="{% url 'home' %}">Mes tâches</a>
+                    <a href="{% url 'add_task' %}">Ajouter une tâche</a>
+                    <a href="{% url 'archives' %}">Mes archives</a>
+                    {% else %}
+                    <a href="{% url 'login' %}">Se connecter</a>
+                    <a href="{% url 'register' %}">S'inscrire</a>
+                    {% endif %}
+                </nav>
+            </div>
+            <div>
+                <h2>À propos</h2>
+                <p>Projet de fin d'études<br>Développement web · CF2M</p>
+                <p>Réalisé par Laetitia Braun</p>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 Ma ToDo Liste <span>Développé avec Django</span></div>
+    </footer>
+</body>
+
+</html>

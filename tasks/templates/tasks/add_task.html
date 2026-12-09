@@ -1,0 +1,27 @@
+{% extends 'tasks/base.html' %}
+{% block title %}{% if editing %}Modifier une tâche{% else %}Ajouter une tâche{% endif %} – Ma ToDo Liste{% endblock %}
+{% block content %}
+<div class="form-page">
+    <a class="back-link" href="{% url 'home' %}">← Retour à mes tâches</a>
+    <section class="panel form-panel">
+        <p class="eyebrow">ORGANISATION</p>
+        <!-- La même page sert à la création et à la modification. -->
+        {% if editing %}
+        <h1>Modifier la tâche</h1>
+        <p class="intro">Mettez à jour les informations de votre tâche.</p>
+        {% else %}
+        <h1>Nouvelle tâche</h1>
+        <p class="intro">Transformez une idée en une action concrète.</p>
+        {% endif %}
+        <form method="POST" class="task-form">
+            {% csrf_token %}
+            <!-- Django affiche les champs et les erreurs de validation. -->
+            {{ form.as_p }}
+            <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Enregistrer la tâche</button>
+                <a class="btn btn-secondary" href="{% url 'home' %}">Annuler</a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'tasks/base.html' %}
+{% block title %}Connexion – Ma ToDo Liste{% endblock %}
+{% block content %}
+<div class="auth-layout">
+    <section class="auth-intro">
+        <span class="auth-decoration" aria-hidden="true">✓</span>
+        <p class="eyebrow">BIENVENUE</p>
+        <h1>Faites de la place à ce qui compte.</h1>
+        <p>Retrouvez vos tâches, vos priorités et votre progression dans un espace personnel.</p>
+        <p class="auth-quote">Une petite victoire à la fois.</p>
+    </section>
+    <section class="panel auth-panel" aria-labelledby="login-title">
+        <p class="eyebrow">MON COMPTE</p>
+        <h2 id="login-title">Connexion</h2>
+        <p class="intro">Connectez-vous pour retrouver vos tâches.</p>
+        <form method="POST" class="task-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <!-- Conserve la destination initiale après connexion. -->
+            <input type="hidden" name="next" value="{{ next }}">
+            <button class="btn btn-primary btn-block" type="submit">Se connecter</button>
+        </form>
+        <p class="auth-link">Pas encore de compte ? <a href="{% url 'register' %}">S'inscrire</a></p>
+    </section>
+</div>
+{% endblock %}
